@@ -1,0 +1,58 @@
+# MASDS-Systems-v3.0 configuration for ab_nodm
+run_id: ab_nodm
+variant: "MASDS without direct-mapping branch"
+stage: "Stage-2"
+init_source: "fs_eend_libri_1to4spk_ep100.pt (0.1x enc LR)"
+params_M: 6.35
+seeds: [42, 123, 2026]
+
+frontend:
+  sample_rate: 16000
+  n_mels: 80
+  win_ms: 25
+  hop_ms: 10
+  splice_frames: 15
+  subsample: 10
+  input_dim: 1200
+  normalization: utterance_cmvn
+
+model:
+  d_model: 256
+  nhead: 4
+  num_encoder_layers: 4
+  encoder_conv1d_kernel: 3
+  encoder_conv1d_left_pad: 2
+  num_decoder_blocks: 2
+  d_ff: 1024
+  k_max: 4
+  num_slots: 6
+  slot_dim: 64
+  dropout: 0.1
+  use_decoder_attn: true
+  use_direct_mapping: false
+  multipath_mode: heterogeneous
+
+loss:
+  use_duration_weights: true
+  lambda_aux: 0.1
+
+optimizer:
+  name: Adam
+  peak_lr: 1e-05
+  encoder_lr_scale: 0.1
+  betas: [0.9, 0.98]
+  eps: 1.0e-9
+  weight_decay: 1.0e-5
+  epochs: 100
+  global_batch_size: 32
+  iters_per_epoch: 106
+  total_steps: 10600
+  warmup_steps: 1000
+  validation_interval_steps: 106
+
+post_processing:
+  theta_act: 0.50
+  tau_gap_s: 0.2
+  tau_min_s: 0.1
+  tau_adj_s: 5.0
+  window_s: 60.0

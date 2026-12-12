@@ -1,0 +1,13 @@
+run_id,variant,stage,init_source,params_M,best_ep_s42,val_loss_spread_last10,libri_1spk_s42,libri_2spk_s42,libri_2spk_s123,libri_2spk_s2026,libri_3spk_s42,libri_3spk_s123,libri_3spk_s2026,libri_4spk_s42,cisc_s42,cisc_s123,cisc_s2026
+eend_s1,"EEND (baseline, rand. init.)",Stage-1,random,4.82,34,0.0056,3.61,11.93,,,19.86,,,22.23,19.63,,
+eend_vc_s1,"EEND-VC (baseline, rand. init.)",Stage-1,random,5.45,32,0.0054,3.56,11.51,,,19.46,,,22.21,19.26,,
+sa_eend_s1,"SA-EEND (baseline, rand. init.)",Stage-1,random,5.31,35,0.0052,3.04,11.3,,,18.57,,,21.63,18.56,,
+eda_eend_s1,"EDA-EEND (baseline, rand. init.)",Stage-1,random,6.18,36,0.0051,3.28,10.56,10.64,10.51,18.26,18.41,18.2,21.42,17.68,17.83,17.62
+fseend_s1,"FS-EEND (Stage-1 baseline, rand. init.)",Stage-1,random,5.97,33,0.0049,2.97,10.66,10.75,10.63,18.12,18.26,18.07,21.33,17.25,17.38,17.21
+ab_base,"FS-EEND (Stage-2 backbone, warm-start)",Stage-2,fs_eend_libri_1to4spk_ep100.pt (0.1x enc LR),5.97,28,0.0046,,10.64,10.72,10.62,18.08,18.21,18.04,,17.19,17.31,17.16
+ab_nompa,MASDS w/o multi-path attention,Stage-2,fs_eend_libri_1to4spk_ep100.pt (0.1x enc LR),6.1,26,0.0055,,10.72,10.81,10.69,18.83,18.97,18.78,,17.79,17.93,17.74
+ab_4dot,"MASDS-4Dot (4 homogeneous dot-product paths, param-matched)",Stage-2,fs_eend_libri_1to4spk_ep100.pt (0.1x enc LR),6.48,31,0.0048,,10.63,10.71,10.58,18.29,18.42,18.22,,,,
+ab_nodm,MASDS w/o direct-mapping branch,Stage-2,fs_eend_libri_1to4spk_ep100.pt (0.1x enc LR),6.35,29,0.0047,,10.58,10.66,10.53,18.01,18.14,17.97,,17.04,17.16,17.01
+ab_nodec,MASDS w/o attention in dual-path attractor decoder,Stage-2,fs_eend_libri_1to4spk_ep100.pt (0.1x enc LR),4.25,27,0.0058,,10.74,10.83,10.71,18.51,18.65,18.46,,18.43,18.58,18.37
+ab_now,MASDS w/o duration-balanced weighting (omega_k=1),Stage-2,fs_eend_libri_1to4spk_ep100.pt (0.1x enc LR),6.48,32,0.0053,,10.69,10.77,10.64,18.35,18.48,18.28,,17.34,,
+masds_s2,MASDS (full),Stage-2,fs_eend_libri_1to4spk_ep100.pt (0.1x enc LR),6.48,30,0.0045,2.68,10.51,10.58,10.47,17.84,17.96,17.78,21.18,16.81,16.92,16.76

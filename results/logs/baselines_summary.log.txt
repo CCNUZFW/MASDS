@@ -1,0 +1,12 @@
+# MASDS-Systems-v3.0 | Baseline & Primary System Evaluation Summary (Tables 7, 9, 12)
+# Protocol: LibriSpeech test-clean 1-4 spk (500 mixes/cond); CISC 60-s window-local Hungarian, 0.0s collar, skip_overlap=False
+------------------------------------------------------------------------------------------------
+Run ID       | Model                                  | 1spk   | 2spk   | 3spk   | 4spk   | CISC  
+------------------------------------------------------------------------------------------------
+eend_s1      | EEND (baseline, rand. init.)           |   3.61 |  11.93 |  19.86 |  22.23 |  19.63
+eend_vc_s1   | EEND-VC (baseline, rand. init.)        |   3.56 |  11.51 |  19.46 |  22.21 |  19.26
+sa_eend_s1   | SA-EEND (baseline, rand. init.)        |   3.04 |  11.30 |  18.57 |  21.63 |  18.56
+eda_eend_s1  | EDA-EEND (baseline, rand. init.)       |   3.28 |  10.56 |  18.26 |  21.42 |  17.68
+fseend_s1    | FS-EEND (Stage-1 baseline, rand. init. |   2.97 |  10.66 |  18.12 |  21.33 |  17.25
+masds_s2     | MASDS (full)                           |   2.68 |  10.51 |  17.84 |  21.18 |  16.81
+------------------------------------------------------------------------------------------------

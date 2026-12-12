@@ -1,0 +1,10 @@
+event_type,cause_category,missed_count,category_ref_pool,duration_stratum
+unmatched_ref_turns,brief_student_le_2s,25,112,duration <= 2.0s
+unmatched_ref_turns,brief_teacher_le_2s,2,14,duration <= 2.0s
+unmatched_ref_turns,gt_2s_overlap_or_Kmax4,9,393,duration > 2.0s
+unmatched_ref_turns,gt_2s_role_flip,8,393,duration > 2.0s
+unmatched_ref_turns,gt_2s_boundary_split_merge,5,393,duration > 2.0s
+missed_ref_episodes,brief_student_le_2s,14,82,duration <= 2.0s
+missed_ref_episodes,gt_2s_overlap_or_Kmax4,5,99,duration > 2.0s
+missed_ref_episodes,gt_2s_role_flip,4,99,duration > 2.0s
+missed_ref_episodes,gt_2s_boundary_or_gap_shift,2,99,duration > 2.0s

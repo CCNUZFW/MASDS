@@ -1,0 +1,23 @@
+================================================================================
+MASDS-Systems-v3.0 Evaluation & Convergence Record
+================================================================================
+Run ID                          : masds_s2
+Variant                         : MASDS (full)
+Stage                           : Stage-2
+Initialization                  : fs_eend_libri_1to4spk_ep100.pt (0.1x enc LR)
+Exact Parameters (PyTorch)      : 6,478,730 (6.48 M)
+Multi-path path-specific params : 49,664 (mode=heterogeneous)
+Config File                     : configs/variants/masds_s2.yaml
+Training Budget                 : 100 epochs (106 iters/epoch, 10,600 steps total)
+Validation Schedule             : epoch-end every 106 iterations on dev-clean (1-4 spk)
+Best Validation Epoch (seed 42) : epoch 30
+Final-10-Epoch Macro Loss Spread: 0.0045 (<= 0.006, stable plateau)
+--------------------------------------------------------------------------------
+Test Evaluation (0.0 s collar, skip_overlap=False, theta_act=0.50, tau_gap=0.2 s)
+--------------------------------------------------------------------------------
+LibriSpeech 1-spk DER (%)       : 2.68
+LibriSpeech 2-spk DER (%)       : seed42=10.51 | seed123=10.58 | seed2026=10.47 | 3-seed=10.52 +/- 0.06
+LibriSpeech 3-spk DER (%)       : seed42=17.84 | seed123=17.96 | seed2026=17.78 | 3-seed=17.86 +/- 0.09
+LibriSpeech 4-spk DER (%)       : 21.18
+CISC (zero-shot, 60-s window-local DER %): seed42=16.81 | seed123=16.92 | seed2026=16.76 | 3-seed=16.83 +/- 0.08
+================================================================================

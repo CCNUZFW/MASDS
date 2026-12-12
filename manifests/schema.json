@@ -1,0 +1,69 @@
+{
+  "seed": 42,
+  "per_condition_counts": {
+    "train-clean-100": {
+      "1spk": 424,
+      "2spk": 424,
+      "3spk": 424,
+      "4spk": 424,
+      "total": 1696
+    },
+    "train-clean-360": {
+      "1spk": 424,
+      "2spk": 424,
+      "3spk": 424,
+      "4spk": 424,
+      "total": 1696
+    },
+    "dev-clean": {
+      "1spk": 500,
+      "2spk": 500,
+      "3spk": 500,
+      "4spk": 500,
+      "total": 2000
+    },
+    "test-clean": {
+      "1spk": 500,
+      "2spk": 500,
+      "3spk": 500,
+      "4spk": 500,
+      "total": 2000
+    }
+  },
+  "mixture_simulation": {
+    "utterances_per_speaker": [
+      10,
+      20
+    ],
+    "intra_speaker_silence_exp_mean_s": 2.0,
+    "initial_onset_uniform_s": [
+      0.0,
+      5.0
+    ],
+    "relative_gain_uniform_db": [
+      -5.0,
+      5.0
+    ]
+  },
+  "frame_labeling": {
+    "sample_rate_hz": 16000,
+    "window_ms": 25,
+    "shift_ms": 10,
+    "log_energy_threshold": "max(E_med - 18 dB, -65 dB)",
+    "internal_dip_fill_ms": 50,
+    "output_frame_ms": 100,
+    "aggregation": "logical OR over 10 constituent 10-ms frames; >1 active source = overlap"
+  },
+  "jsonl_fields": [
+    "mixture_id",
+    "split",
+    "num_speakers",
+    "speaker_ids",
+    "source_utterance_ids",
+    "onset_offsets_s",
+    "intra_speaker_silences_s",
+    "relative_gains_db",
+    "duration_s",
+    "frame_label_ref"
+  ]
+}

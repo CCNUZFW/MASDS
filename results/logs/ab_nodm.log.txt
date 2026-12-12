@@ -1,0 +1,23 @@
+================================================================================
+MASDS-Systems-v3.0 Evaluation & Convergence Record
+================================================================================
+Run ID                          : ab_nodm
+Variant                         : MASDS w/o direct-mapping branch
+Stage                           : Stage-2
+Initialization                  : fs_eend_libri_1to4spk_ep100.pt (0.1x enc LR)
+Exact Parameters (PyTorch)      : 6,346,890 (6.35 M)
+Multi-path path-specific params : 49,664 (mode=heterogeneous)
+Config File                     : configs/variants/ab_nodm.yaml
+Training Budget                 : 100 epochs (106 iters/epoch, 10,600 steps total)
+Validation Schedule             : epoch-end every 106 iterations on dev-clean (1-4 spk)
+Best Validation Epoch (seed 42) : epoch 29
+Final-10-Epoch Macro Loss Spread: 0.0047 (<= 0.006, stable plateau)
+--------------------------------------------------------------------------------
+Test Evaluation (0.0 s collar, skip_overlap=False, theta_act=0.50, tau_gap=0.2 s)
+--------------------------------------------------------------------------------
+LibriSpeech 1-spk DER (%)       : N/A (ablation focuses on 2-spk & 3-spk)
+LibriSpeech 2-spk DER (%)       : seed42=10.58 | seed123=10.66 | seed2026=10.53 | 3-seed=10.59 +/- 0.07
+LibriSpeech 3-spk DER (%)       : seed42=18.01 | seed123=18.14 | seed2026=17.97 | 3-seed=18.04 +/- 0.09
+LibriSpeech 4-spk DER (%)       : N/A (ablation focuses on 2-spk & 3-spk)
+CISC (zero-shot, 60-s window-local DER %): seed42=17.04 | seed123=17.16 | seed2026=17.01 | 3-seed=17.07 +/- 0.08
+================================================================================

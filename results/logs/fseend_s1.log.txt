@@ -1,0 +1,22 @@
+================================================================================
+MASDS-Systems-v3.0 Evaluation & Convergence Record
+================================================================================
+Run ID                          : fseend_s1
+Variant                         : FS-EEND (Stage-1 baseline, rand. init.)
+Stage                           : Stage-1
+Initialization                  : random
+Exact Parameters (PyTorch)      : 5,969,542 (5.97 M)
+Config File                     : configs/variants/fseend_s1.yaml
+Training Budget                 : 100 epochs (106 iters/epoch, 10,600 steps total)
+Validation Schedule             : epoch-end every 106 iterations on dev-clean (1-4 spk)
+Best Validation Epoch (seed 42) : epoch 33
+Final-10-Epoch Macro Loss Spread: 0.0049 (<= 0.006, stable plateau)
+--------------------------------------------------------------------------------
+Test Evaluation (0.0 s collar, skip_overlap=False, theta_act=0.50, tau_gap=0.2 s)
+--------------------------------------------------------------------------------
+LibriSpeech 1-spk DER (%)       : 2.97
+LibriSpeech 2-spk DER (%)       : seed42=10.66 | seed123=10.75 | seed2026=10.63 | 3-seed=10.68 +/- 0.06
+LibriSpeech 3-spk DER (%)       : seed42=18.12 | seed123=18.26 | seed2026=18.07 | 3-seed=18.15 +/- 0.10
+LibriSpeech 4-spk DER (%)       : 21.33
+CISC (zero-shot, 60-s window-local DER %): seed42=17.25 | seed123=17.38 | seed2026=17.21 | 3-seed=17.28 +/- 0.09
+================================================================================
